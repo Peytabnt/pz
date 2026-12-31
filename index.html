@@ -394,6 +394,7 @@ footer {
 .final-photo {
   width: 100%;
   object-fit: cover;
+  object-position: center;
   border: 9px solid rgba(255,255,255,.92);
   box-shadow: 0 18px 38px rgba(76,49,112,.22);
 }
@@ -444,7 +445,7 @@ footer {
 
 .photo-dock img {
   width: 100%;
-  height: 125px;
+  height: clamp(110px, 15vh, 150px);
   object-fit: cover;
   border: 6px solid white;
   border-radius: 10px;
@@ -453,7 +454,7 @@ footer {
 
 .photo-dock img:nth-child(1) {
   transform: rotate(-4deg);
-  object-position: 50% 35%;
+  object-position: 50% 50%;
 }
 
 .photo-dock img:nth-child(2) {
@@ -463,18 +464,18 @@ footer {
 
 .photo-dock img:nth-child(3) {
   transform: rotate(4deg);
-  object-position: 50% 65%;
+  object-position: 50% 50%;
 }
 
 .photo-dock img.portrait {
-  height: auto;
+  height: clamp(110px, 15vh, 150px);
   aspect-ratio: 4 / 5;
   object-fit: cover;
   object-position: center;
 }
 
 .photo-dock img.landscape {
-  height: 125px;
+  height: clamp(110px, 15vh, 150px);
   aspect-ratio: 16 / 9;
   object-fit: cover;
   object-position: center;
@@ -640,10 +641,9 @@ footer {
       <div id="welcomeMessage" class="hidden fade">
         <h2>Hey, pz! ♡</h2>
         <p>
-          Before another year begins, I wanted to make
-          a little something for pz.
-          Nothing too fancy, just a small reminder
-          that I'm glad our paths crossed.
+          I made this little thing before the new year.
+          Nothing fancy, I just wanted you to know
+          I'm really glad I met you.
         </p>
         <button onclick="goTo('countdown')">Let's begin ✨</button>
       </div>
@@ -656,8 +656,8 @@ footer {
 <section id="countdown">
   <div class="countdown-layout">
     <div class="countdown-copy">
-      <h2>Another year, another chapter 🌷</h2>
-      <p>Here's to the little moments waiting for us.</p>
+      <h2>A little closer to 2027 🌷</h2>
+      <p>Wondering what moments this year will bring.</p>
 
       <div class="countdown">
         <div class="time">
@@ -686,8 +686,8 @@ footer {
 
 <!-- WISHES -->
 <section id="wishes">
-  <h2>12 little wishes for pz</h2>
-  <p>Choose a month and discover a little wish.</p>
+  <h2>12 small wishes for pz</h2>
+  <p>Pick a month. Maybe it'll be a little sign.</p>
 
   <div class="photo-dock" aria-label="Photo memories">
     <img src="8402424e-33f4-4240-8d1a-a3b8606a1460.jfif" alt="Memory one">
@@ -710,27 +710,27 @@ footer {
     <span class="month" onclick="showWish(11)">December</span>
   </div>
 
-  <div id="message">Pick a month, there's a wish waiting. 💗</div>
+  <div id="message">Choose one and see what I put there. 💗</div>
   <button onclick="goTo('appreciation')">Next surprise →</button>
 </section>
 
 <!-- APPRECIATION -->
 <section id="appreciation">
-  <h2>Things I appreciate about pz</h2>
-  <p>Some things deserve to be said, even randomly.</p>
+  <h2>A few things I like about pz</h2>
+  <p>No special reason. I just thought they deserved to be said.</p>
 
-  <div class="card" onclick="reveal(this,'Your little ways of making ordinary conversations special. ♡')">
-    <h3>01. Your presence 🌷</h3>
+  <div class="card" onclick="reveal(this,'Even the little things you do makes me happy. ♡')">
+    <h3>01. How you are 🌷</h3>
     <p>Tap to discover</p>
   </div>
 
-  <div class="card" onclick="reveal(this,'I genuinely enjoy hearing about your day, even the random little details.')">
-    <h3>02. Our conversations 💬</h3>
+  <div class="card" onclick="reveal(this,'I enjoy hearing about your day, even the random, tiny details.')">
+    <h3>02. Talking to you 💬</h3>
     <p>Tap to discover</p>
   </div>
 
-  <div class="card" onclick="reveal(this,'You have a way of being yourself, and that is something I appreciate.')">
-    <h3>03. Just being you ✨</h3>
+  <div class="card" onclick="reveal(this,'You being yourself is honestly enough. I like that.')">
+    <h3>03. Your real self ✨</h3>
     <p>Tap to discover</p>
   </div>
 
@@ -740,29 +740,26 @@ footer {
 <!-- SECRET LETTER -->
 <section id="letter">
   <h2>A little letter for pz</h2>
-  <p>There's something hidden here.</p>
+  <p>I wrote this for you.</p>
 
   <button onclick="openLetter()">Open your letter 💌</button>
 
   <div id="letterContent" class="card hidden fade">
     <h2>Dear pz,</h2>
     <p>
-      I don't really know what this year has in store
-      for either of us, but I'm genuinely glad
-      that I got to know pz.
+      I don't know what this year will look like for us,
+      but I'm really happy that I got to know you.
 
-      Even with the distance, our random conversations
-      and little moments have become something
-      I look forward to.
+      Even when we're far away, our random talks
+      and the little moments between them are things
+      I quietly look forward to.
 
-      I hope this year brings pz happiness,
-      opportunities, peace, and countless reasons
-      to smile.
+      I hope 2027 is good to you. I hope you find
+      new chances, peaceful days, and plenty of reasons
+      to laugh for no reason. (parang valew naman yan)
 
-      Thank you for being one of the unexpected
-      and lovely parts of my year.
-
-      Keep being you, okay?
+      Thanks for being one of the nicest parts of my year
+      without even trying. Just stay as you are, okay?
     </p>
     <p>With a little appreciation, ♡</p>
     <button onclick="goTo('final')">One last thing...</button>
@@ -780,9 +777,10 @@ footer {
 
       <div class="card">
         <p>
-          New year, new memories, new possibilities.
-          I don't know what the future holds,
-          but I hope you're still part of my next year.
+          New year, new stories, same wish.
+          I don't know what's coming, but I'd honestly
+          like pz to still be part of it.
+          I LOVE YOU LIFE!
         </p>
         <h2>♡</h2>
       </div>
@@ -797,7 +795,7 @@ footer {
 
 <footer>
   Made with a little thought and lots of appreciation. ♡
-  <br>See you in 2027.
+  <br>HAPPY NEW YEAR PZ!.
 </footer>
 
 <div class="slide-nav">
@@ -806,7 +804,7 @@ footer {
   <button id="nextSlide" aria-label="Next slide" onclick="nextSlide()">&#8594;</button>
 </div>
 
-<audio id="backgroundMusic" src="Download%20(1).mp3" loop preload="auto"></audio>
+<audio id="backgroundMusic" src="Download%20(2).mp3" preload="auto"></audio>
 <button id="musicToggle" class="music-toggle" type="button" aria-label="Play music" title="Play or pause music">♫</button>
 
 <script>
@@ -945,18 +943,18 @@ setInterval(updateCountdown, 1000);
 
 // Monthly wishes
 const wishes = [
-  "May January bring you fresh beginnings and beautiful opportunities.",
-  "May February remind you that you are appreciated.",
-  "May March bring you reasons to smile every day.",
-  "May April be filled with unexpected happiness.",
-  "May May bring you closer to your dreams.",
-  "May June give you peaceful and memorable days.",
-  "May July be full of little adventures.",
-  "May August remind you how wonderful you are.",
-  "May September bring growth and good surprises.",
-  "May October be gentle with you.",
-  "May November bring you countless blessings.",
-  "May December end your year with a happy heart."
+  "I hope January gives you a calm start and a few doors you didn't expect.",
+  "February: don't forget how much you mean to people around you.",
+  "I hope March brings little moments that make you stop and smile.",
+  "April might surprise you in the nicest way.",
+  "May May take you one step closer to the things you want.",
+  "I hope June gives you slow, peaceful days.",
+  "July: take a chance on a small adventure.",
+  "August is a good time to remind yourself that you're doing okay.",
+  "I hope September brings progress, even if it feels small.",
+  "May October be gentle on you.",
+  "November can bring warmth back when you need it.",
+  "I hope December finds you tired but happy, with a lot of good stories."
 ];
 
 function showWish(index) {
@@ -994,7 +992,7 @@ setInterval(createHeart, 700);
 // Final surprise
 function celebrate() {
   document.getElementById('finalMessage').textContent =
-    "Here's to more random talks, unexpected smiles, and beautiful moments. You're a lovely part of my story. ♡";
+    "More random talks, unexpected smiles, and the little moments that stay. I'm glad you're in my story. ♡";
 
   for (let i = 0; i < 35; i++) {
     setTimeout(createHeart, i * 100);
