@@ -1,0 +1,1008 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>A Little Piece of 2027 💗</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'DM Sans', sans-serif;
+  background: linear-gradient(135deg,#ddd0f3,#9f7bd1);
+  color: #574170;
+  overflow: hidden;
+  text-align: center;
+}
+
+section {
+  position: fixed;
+  inset: 58px 28px 54px;
+  min-height: 0;
+  padding: clamp(28px, 5vh, 64px) clamp(25px, 6vw, 88px);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(145deg, rgba(250,247,255,.97), rgba(230,218,246,.97));
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 22px;
+  box-shadow: 0 18px 45px rgba(76,49,112,.18);
+  opacity: 0;
+  visibility: hidden;
+  transform: translateX(28px) scale(.985);
+  transition: opacity .45s ease, transform .45s ease, visibility .45s;
+  overflow: auto;
+  z-index: 1;
+}
+
+section.active {
+  opacity: 1;
+  visibility: visible;
+  transform: translateX(0) scale(1);
+  z-index: 2;
+}
+
+section::before {
+  content: "";
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  right: -150px;
+  top: -150px;
+  border-radius: 50%;
+  background: rgba(154,121,201,.16);
+  pointer-events: none;
+}
+
+h1,h2 {
+  font-family: 'Playfair Display', serif;
+  color: #71509f;
+}
+
+h1 {
+  font-size: clamp(2.5rem, 7vh, 5rem);
+  line-height: 1;
+}
+
+h2 {
+  font-size: clamp(1.55rem, 3vh, 2.35rem);
+  margin-bottom: 20px;
+}
+
+p {
+  line-height: 1.8;
+  max-width: 550px;
+  margin: 12px auto;
+}
+
+button {
+  background: #8061b3;
+  color: white;
+  border: none;
+  border-radius: 30px;
+  padding: 13px 25px;
+  font-size: 15px;
+  cursor: pointer;
+  margin: 12px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #684d98;
+  transform: translateY(-3px);
+}
+
+.card {
+  background: rgba(255,255,255,.7);
+  border: 1px solid #fff;
+  padding: 25px;
+  border-radius: 25px;
+  width: min(100%, 430px);
+  margin: 15px auto;
+  box-shadow: 0 8px 30px #d8b7d533;
+  transition: .3s;
+}
+
+.card:hover {
+  transform: translateY(-5px);
+}
+
+.envelope {
+  font-size: 85px;
+  cursor: pointer;
+  animation: float 2s infinite ease-in-out;
+}
+
+@keyframes float {
+  50% { transform: translateY(-15px) rotate(4deg); }
+}
+
+@keyframes appear {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.hidden {
+  display: none;
+}
+
+.fade {
+  animation: appear 1s ease forwards;
+}
+
+.heart {
+  position: fixed;
+  bottom: -20px;
+  pointer-events: none;
+  animation: rise 6s linear forwards;
+  z-index: 5;
+}
+
+@keyframes rise {
+  to {
+    transform: translateY(-110vh) rotate(360deg);
+    opacity: 0;
+  }
+}
+
+.countdown {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+  flex-wrap: wrap;
+  margin: 25px 0;
+}
+
+.time {
+  background: white;
+  padding: 17px;
+  border-radius: 18px;
+  min-width: 75px;
+  box-shadow: 0 5px 20px #d8b7d533;
+}
+
+.time strong {
+  display: block;
+  font-size: 25px;
+  color: #8061b3;
+}
+
+.time small {
+  font-size: 11px;
+}
+
+.month {
+  display: inline-block;
+  background: #fff;
+  padding: 14px 18px;
+  margin: 6px;
+  border-radius: 15px;
+  cursor: pointer;
+  transition: .3s;
+}
+
+.month:hover {
+  background: #dfd0f1;
+  transform: scale(1.07);
+}
+
+#message {
+  margin-top: 20px;
+  min-height: 70px;
+  font-family: 'Playfair Display', serif;
+  font-size: 19px;
+  color: #71509f;
+}
+
+footer {
+  display: none;
+}
+
+.presentation-bar {
+  position: fixed;
+  top: 0;
+  left: 28px;
+  right: 28px;
+  height: 58px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  color: #604a78;
+  font-size: 12px;
+  z-index: 20;
+}
+
+.deck-title {
+  font-weight: 600;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.slide-dots {
+  display: flex;
+  gap: 7px;
+  align-items: center;
+}
+
+.slide-dot {
+  width: 7px;
+  height: 7px;
+  border: 0;
+  border-radius: 50%;
+  padding: 0;
+  margin: 0;
+  background: rgba(96,74,120,.28);
+  box-shadow: none;
+}
+
+.slide-dot.active {
+  width: 22px;
+  border-radius: 6px;
+  background: #8061b3;
+}
+
+.slide-nav {
+  position: fixed;
+  left: 28px;
+  right: 28px;
+  bottom: 0;
+  height: 54px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  z-index: 20;
+}
+
+.slide-nav button {
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.82);
+  color: #684d98;
+  box-shadow: 0 4px 14px rgba(76,49,112,.12);
+}
+
+.slide-nav button:disabled {
+  opacity: .35;
+  cursor: default;
+  transform: none;
+}
+
+.slide-counter {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #604a78;
+  font-size: 12px;
+}
+
+.password-screen {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: radial-gradient(circle at top, #ede5f8 0%, #b9a2d7 55%, #8970b2 100%);
+  z-index: 100;
+  transition: opacity .5s ease, visibility .5s ease;
+}
+
+.password-screen.unlocked {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.password-card {
+  width: min(390px, calc(100% - 40px));
+  padding: 38px 34px;
+  background: rgba(255,255,255,.88);
+  border: 1px solid rgba(255,255,255,.9);
+  border-radius: 22px;
+  box-shadow: 0 20px 50px rgba(76,49,112,.22);
+}
+
+.password-card h1 {
+  margin: 8px 0 10px;
+  font-size: clamp(2rem, 8vw, 3.2rem);
+}
+
+.password-card p {
+  margin: 8px auto 18px;
+}
+
+.password-card input {
+  width: 100%;
+  height: 48px;
+  border: 1px solid #cbb9df;
+  border-radius: 14px;
+  padding: 0 16px;
+  background: rgba(255,255,255,.92);
+  color: #574170;
+  font: 600 15px 'DM Sans', sans-serif;
+  text-align: center;
+  outline: none;
+}
+
+.password-card input:focus {
+  border-color: #8061b3;
+  box-shadow: 0 0 0 4px rgba(128,97,179,.12);
+}
+
+.password-card button {
+  width: 100%;
+  margin: 12px 0 0;
+}
+
+.password-error {
+  min-height: 22px;
+  color: #9a4f78;
+  font-size: 13px;
+  margin: 8px 0 0;
+}
+
+.music-toggle {
+  position: fixed;
+  right: 28px;
+  bottom: 64px;
+  width: 38px;
+  height: 38px;
+  padding: 0;
+  margin: 0;
+  border-radius: 50%;
+  background: rgba(255,255,255,.88);
+  color: #684d98;
+  box-shadow: 0 4px 14px rgba(76,49,112,.12);
+  z-index: 30;
+}
+
+#appreciation .card {
+  display: inline-flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 120px;
+}
+
+.cover-layout {
+  display: grid;
+  grid-template-columns: 1.15fr .85fr;
+  align-items: center;
+  width: min(850px, 92%);
+  gap: clamp(20px, 5vw, 55px);
+}
+
+.cover-copy {
+  text-align: left;
+}
+
+.cover-copy p {
+  margin-left: 0;
+}
+
+.cover-photo,
+.memory-photo,
+.final-photo {
+  width: 100%;
+  object-fit: cover;
+  border: 9px solid rgba(255,255,255,.92);
+  box-shadow: 0 18px 38px rgba(76,49,112,.22);
+}
+
+.cover-photo {
+  height: min(52vh, 430px);
+  border-bottom-width: 28px;
+  border-radius: 8px;
+  transform: rotate(2.5deg);
+}
+
+.countdown-layout {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: min(760px, 92%);
+  gap: 0;
+}
+
+.countdown-copy {
+  text-align: center;
+}
+
+.countdown-copy .countdown,
+.countdown-copy p {
+  justify-content: center;
+  margin-left: auto;
+}
+
+.countdown-photo {
+  width: 100%;
+  height: min(42vh, 330px);
+  object-fit: cover;
+  border: 8px solid rgba(255,255,255,.92);
+  border-bottom-width: 24px;
+  border-radius: 8px;
+  box-shadow: 0 18px 38px rgba(76,49,112,.22);
+  transform: rotate(3deg);
+}
+
+.photo-dock {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 12px;
+  width: min(650px, 90%);
+  margin: 18px auto 8px;
+}
+
+.photo-dock img {
+  width: 100%;
+  height: 125px;
+  object-fit: cover;
+  border: 6px solid white;
+  border-radius: 10px;
+  box-shadow: 0 10px 24px rgba(76,49,112,.16);
+}
+
+.photo-dock img:nth-child(1) {
+  transform: rotate(-4deg);
+  object-position: 50% 35%;
+}
+
+.photo-dock img:nth-child(2) {
+  transform: translateY(-8px);
+  object-position: 50% 50%;
+}
+
+.photo-dock img:nth-child(3) {
+  transform: rotate(4deg);
+  object-position: 50% 65%;
+}
+
+.photo-dock img.portrait {
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  object-position: center;
+}
+
+.photo-dock img.landscape {
+  height: 125px;
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+  object-position: center;
+}
+
+.final-layout {
+  display: grid;
+  grid-template-columns: .75fr 1.25fr;
+  align-items: center;
+  width: min(780px, 92%);
+  gap: 28px;
+}
+
+.final-photo {
+  height: min(48vh, 390px);
+  border-radius: 12px;
+  transform: rotate(-2deg);
+}
+
+.final-copy {
+  text-align: left;
+}
+
+.final-copy p,
+.final-copy .card {
+  margin-left: 0;
+  text-align: left;
+}
+
+@media (max-width: 700px), (max-height: 650px) {
+  section {
+    inset: 48px 10px 48px;
+    border-radius: 14px;
+    padding: 22px 18px;
+  }
+
+  .presentation-bar {
+    left: 10px;
+    right: 10px;
+    height: 48px;
+  }
+
+  .deck-title {
+    font-size: 9px;
+  }
+
+  .slide-nav {
+    left: 10px;
+    right: 10px;
+    height: 48px;
+  }
+
+  .music-toggle {
+    right: 10px;
+    bottom: 56px;
+  }
+
+  .password-card {
+    padding: 30px 22px;
+  }
+
+  #appreciation .card {
+    min-height: 82px;
+    margin: 6px auto;
+    padding: 12px;
+  }
+
+  .card {
+    padding: 16px;
+  }
+
+  .month {
+    font-size: 12px;
+    padding: 10px 12px;
+  }
+
+  .time {
+    min-width: 62px;
+    padding: 12px 8px;
+  }
+
+  .cover-layout {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .cover-photo {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 115px;
+    height: 145px;
+    opacity: .14;
+  }
+
+  .photo-dock {
+    gap: 6px;
+  }
+
+  .photo-dock img {
+    height: 76px;
+    border-width: 4px;
+  }
+
+  .final-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .final-photo {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 120px;
+    height: 150px;
+    opacity: .12;
+  }
+
+  .countdown-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .countdown-photo {
+    position: absolute;
+    right: 18px;
+    bottom: 18px;
+    width: 110px;
+    height: 138px;
+    opacity: .12;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="password-screen" id="passwordScreen">
+  <form class="password-card" id="passwordForm">
+    <div style="font-size:28px">🔐 ♡</div>
+    <h1>A Little Surprise</h1>
+    <p>Enter the password to continue.</p>
+    <input id="passwordInput" type="password" autocomplete="off" placeholder="Password" aria-label="Password" required>
+    <button type="submit">Unlock ✨</button>
+    <div class="password-error" id="passwordError" aria-live="polite"></div>
+  </form>
+</div>
+
+<div class="presentation-bar">
+  <div class="deck-title">A LITTLE PIECE OF 2027</div>
+  <div class="slide-dots" id="slideDots"></div>
+</div>
+
+<!-- WELCOME -->
+<section id="home" class="active">
+  <div class="cover-layout">
+    <div class="cover-copy">
+      <div style="font-size:35px">✧･ﾟ: *✧･ﾟ:* </div>
+      <h1>A Little Piece<br>of 2027</h1>
+      <p>Something small, something sweet, and something just for pz.</p>
+
+      <div class="envelope" onclick="openWelcome()" style="display:inline-block">💌</div>
+      <p style="display:inline-block">tap the envelope to open</p>
+
+      <div id="welcomeMessage" class="hidden fade">
+        <h2>Hey, pz! ♡</h2>
+        <p>
+          Before another year begins, I wanted to make
+          a little something for pz.
+          Nothing too fancy, just a small reminder
+          that I'm glad our paths crossed.
+        </p>
+        <button onclick="goTo('countdown')">Let's begin ✨</button>
+      </div>
+    </div>
+    <img class="cover-photo" src="pz-love.png" alt="A special memory">
+  </div>
+</section>
+
+<!-- COUNTDOWN -->
+<section id="countdown">
+  <div class="countdown-layout">
+    <div class="countdown-copy">
+      <h2>Another year, another chapter 🌷</h2>
+      <p>Here's to the little moments waiting for us.</p>
+
+      <div class="countdown">
+        <div class="time">
+          <strong id="days">00</strong>
+          <small>DAYS</small>
+        </div>
+        <div class="time">
+          <strong id="hours">00</strong>
+          <small>HOURS</small>
+        </div>
+        <div class="time">
+          <strong id="minutes">00</strong>
+          <small>MINUTES</small>
+        </div>
+        <div class="time">
+          <strong id="seconds">00</strong>
+          <small>SECONDS</small>
+        </div>
+      </div>
+
+      <p id="countdownText">Counting down to January 1, 2027 ♡</p>
+      <button onclick="goTo('wishes')">Continue ♡</button>
+    </div>
+  </div>
+</section>
+
+<!-- WISHES -->
+<section id="wishes">
+  <h2>12 little wishes for pz</h2>
+  <p>Choose a month and discover a little wish.</p>
+
+  <div class="photo-dock" aria-label="Photo memories">
+    <img src="8402424e-33f4-4240-8d1a-a3b8606a1460.jfif" alt="Memory one">
+    <img src="38307527-fd9d-46cb-a296-e5fec4505e70.jfif" alt="Memory two">
+    <img class="landscape" src="3fbbd06a-541d-429d-af9f-57b0fe8cb7ea.jfif" alt="Memory three">
+  </div>
+
+  <div id="months">
+    <span class="month" onclick="showWish(0)">January</span>
+    <span class="month" onclick="showWish(1)">February</span>
+    <span class="month" onclick="showWish(2)">March</span>
+    <span class="month" onclick="showWish(3)">April</span>
+    <span class="month" onclick="showWish(4)">May</span>
+    <span class="month" onclick="showWish(5)">June</span>
+    <span class="month" onclick="showWish(6)">July</span>
+    <span class="month" onclick="showWish(7)">August</span>
+    <span class="month" onclick="showWish(8)">September</span>
+    <span class="month" onclick="showWish(9)">October</span>
+    <span class="month" onclick="showWish(10)">November</span>
+    <span class="month" onclick="showWish(11)">December</span>
+  </div>
+
+  <div id="message">Pick a month, there's a wish waiting. 💗</div>
+  <button onclick="goTo('appreciation')">Next surprise →</button>
+</section>
+
+<!-- APPRECIATION -->
+<section id="appreciation">
+  <h2>Things I appreciate about pz</h2>
+  <p>Some things deserve to be said, even randomly.</p>
+
+  <div class="card" onclick="reveal(this,'Your little ways of making ordinary conversations special. ♡')">
+    <h3>01. Your presence 🌷</h3>
+    <p>Tap to discover</p>
+  </div>
+
+  <div class="card" onclick="reveal(this,'I genuinely enjoy hearing about your day, even the random little details.')">
+    <h3>02. Our conversations 💬</h3>
+    <p>Tap to discover</p>
+  </div>
+
+  <div class="card" onclick="reveal(this,'You have a way of being yourself, and that is something I appreciate.')">
+    <h3>03. Just being you ✨</h3>
+    <p>Tap to discover</p>
+  </div>
+
+  <button onclick="goTo('letter')">There's one more thing... 💌</button>
+</section>
+
+<!-- SECRET LETTER -->
+<section id="letter">
+  <h2>A little letter for pz</h2>
+  <p>There's something hidden here.</p>
+
+  <button onclick="openLetter()">Open your letter 💌</button>
+
+  <div id="letterContent" class="card hidden fade">
+    <h2>Dear pz,</h2>
+    <p>
+      I don't really know what this year has in store
+      for either of us, but I'm genuinely glad
+      that I got to know pz.
+
+      Even with the distance, our random conversations
+      and little moments have become something
+      I look forward to.
+
+      I hope this year brings pz happiness,
+      opportunities, peace, and countless reasons
+      to smile.
+
+      Thank you for being one of the unexpected
+      and lovely parts of my year.
+
+      Keep being you, okay?
+    </p>
+    <p>With a little appreciation, ♡</p>
+    <button onclick="goTo('final')">One last thing...</button>
+  </div>
+</section>
+
+<!-- FINAL -->
+<section id="final">
+  <div class="final-layout">
+    <img class="final-photo" src="02825984-415a-46c6-a288-08fa08637512.jfif" alt="A memorable picture">
+    <div class="final-copy">
+      <div style="font-size:55px">🌙💗✨</div>
+      <h1>Happy New Year!</h1>
+      <h2>Welcome, 2027.</h2>
+
+      <div class="card">
+        <p>
+          New year, new memories, new possibilities.
+          I don't know what the future holds,
+          but I hope you're still part of my next year.
+        </p>
+        <h2>♡</h2>
+      </div>
+
+      <p>Distance may separate places, but it doesn't make the little moments less meaningful.</p>
+
+      <button onclick="celebrate()">A little surprise 🎀</button>
+      <p id="finalMessage"></p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  Made with a little thought and lots of appreciation. ♡
+  <br>See you in 2027.
+</footer>
+
+<div class="slide-nav">
+  <button id="prevSlide" aria-label="Previous slide" onclick="previousSlide()">&#8592;</button>
+  <div class="slide-counter"><span id="slideNumber">01</span> / <span id="slideTotal">06</span></div>
+  <button id="nextSlide" aria-label="Next slide" onclick="nextSlide()">&#8594;</button>
+</div>
+
+<audio id="backgroundMusic" src="Download%20(1).mp3" loop preload="auto"></audio>
+<button id="musicToggle" class="music-toggle" type="button" aria-label="Play music" title="Play or pause music">♫</button>
+
+<script>
+
+// Navigation
+const slides = Array.from(document.querySelectorAll('section'));
+let currentSlide = 0;
+
+const passwordScreen = document.getElementById('passwordScreen');
+const passwordForm = document.getElementById('passwordForm');
+const passwordInput = document.getElementById('passwordInput');
+const passwordError = document.getElementById('passwordError');
+
+passwordForm.addEventListener('submit', async event => {
+  event.preventDefault();
+
+  if (passwordInput.value === 'Password') {
+    passwordScreen.classList.add('unlocked');
+    passwordError.textContent = '';
+    if (typeof playMusic === 'function') await playMusic();
+    passwordInput.blur();
+  } else {
+    passwordError.textContent = 'That password is not quite right. ♡';
+    passwordInput.select();
+  }
+});
+
+function goTo(id) {
+  const index = slides.findIndex(slide => slide.id === id);
+  if (index >= 0) showSlide(index);
+}
+
+function showSlide(index) {
+  currentSlide = Math.max(0, Math.min(index, slides.length - 1));
+  slides.forEach((slide, i) => slide.classList.toggle('active', i === currentSlide));
+  document.querySelectorAll('.slide-dot').forEach((dot, i) =>
+    dot.classList.toggle('active', i === currentSlide)
+  );
+  document.getElementById('slideNumber').textContent = String(currentSlide + 1).padStart(2, '0');
+  document.getElementById('prevSlide').disabled = currentSlide === 0;
+  document.getElementById('nextSlide').disabled = currentSlide === slides.length - 1;
+}
+
+function nextSlide() {
+  showSlide(currentSlide + 1);
+}
+
+function previousSlide() {
+  showSlide(currentSlide - 1);
+}
+
+slides.forEach((slide, index) => {
+  const dot = document.createElement('button');
+  dot.className = 'slide-dot' + (index === 0 ? ' active' : '');
+  dot.setAttribute('aria-label', 'Go to slide ' + (index + 1));
+  dot.addEventListener('click', () => showSlide(index));
+  document.getElementById('slideDots').appendChild(dot);
+});
+
+document.getElementById('slideTotal').textContent = String(slides.length).padStart(2, '0');
+
+document.addEventListener('keydown', event => {
+  if (event.key === 'ArrowRight' || event.key === 'PageDown' || event.key === ' ') nextSlide();
+  if (event.key === 'ArrowLeft' || event.key === 'PageUp') previousSlide();
+  if (event.key === 'Home') showSlide(0);
+  if (event.key === 'End') showSlide(slides.length - 1);
+});
+
+const backgroundMusic = document.getElementById('backgroundMusic');
+const musicToggle = document.getElementById('musicToggle');
+
+function updateMusicButton() {
+  const isPlaying = !backgroundMusic.paused;
+  musicToggle.textContent = isPlaying ? '♫' : '♪';
+  musicToggle.setAttribute('aria-label', isPlaying ? 'Pause music' : 'Play music');
+  musicToggle.title = isPlaying ? 'Pause music' : 'Play music';
+}
+
+async function playMusic() {
+  try {
+    await backgroundMusic.play();
+  } catch (error) {
+    // The browser may require a direct click; the music button remains available.
+  }
+  updateMusicButton();
+}
+
+musicToggle.addEventListener('click', event => {
+  event.stopPropagation();
+  if (backgroundMusic.paused) playMusic();
+  else {
+    backgroundMusic.pause();
+    updateMusicButton();
+  }
+});
+
+document.addEventListener('pointerdown', () => {
+  if (backgroundMusic.paused) playMusic();
+}, { once: true });
+
+// Welcome envelope
+function openWelcome() {
+  document.getElementById('welcomeMessage')
+    .classList.remove('hidden');
+}
+
+// Countdown
+const target = new Date('January 1, 2027 00:00:00').getTime();
+
+function updateCountdown() {
+  const now = Date.now();
+  let distance = target - now;
+
+  if (distance <= 0) {
+    ['days','hours','minutes','seconds'].forEach(id => {
+      document.getElementById(id).textContent = '00';
+    });
+    document.getElementById('countdownText').textContent =
+      "It's 2027! Happy New Year! 🎉";
+    return;
+  }
+
+  const days = Math.floor(distance / 86400000);
+  const hours = Math.floor(distance / 3600000) % 24;
+  const minutes = Math.floor(distance / 60000) % 60;
+  const seconds = Math.floor(distance / 1000) % 60;
+
+  document.getElementById('days').textContent = days;
+  document.getElementById('hours').textContent = hours;
+  document.getElementById('minutes').textContent = minutes;
+  document.getElementById('seconds').textContent = seconds;
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+
+// Monthly wishes
+const wishes = [
+  "May January bring you fresh beginnings and beautiful opportunities.",
+  "May February remind you that you are appreciated.",
+  "May March bring you reasons to smile every day.",
+  "May April be filled with unexpected happiness.",
+  "May May bring you closer to your dreams.",
+  "May June give you peaceful and memorable days.",
+  "May July be full of little adventures.",
+  "May August remind you how wonderful you are.",
+  "May September bring growth and good surprises.",
+  "May October be gentle with you.",
+  "May November bring you countless blessings.",
+  "May December end your year with a happy heart."
+];
+
+function showWish(index) {
+  document.getElementById('message').textContent = wishes[index];
+}
+
+// Appreciation cards
+function reveal(card, message) {
+  card.innerHTML = '<p class="fade">' + message + '</p>';
+}
+
+// Letter
+function openLetter() {
+  document.getElementById('letterContent')
+    .classList.remove('hidden');
+}
+
+// Floating hearts
+function createHeart() {
+  const heart = document.createElement('div');
+  heart.className = 'heart';
+  heart.textContent = ['♡','💗','✨','🌸'][Math.floor(Math.random()*4)];
+
+  heart.style.left = Math.random() * 100 + 'vw';
+  heart.style.fontSize = (15 + Math.random()*20) + 'px';
+  heart.style.animationDuration = (4 + Math.random()*4) + 's';
+
+  document.body.appendChild(heart);
+
+  setTimeout(() => heart.remove(), 8000);
+}
+
+setInterval(createHeart, 700);
+
+// Final surprise
+function celebrate() {
+  document.getElementById('finalMessage').textContent =
+    "Here's to more random talks, unexpected smiles, and beautiful moments. You're a lovely part of my story. ♡";
+
+  for (let i = 0; i < 35; i++) {
+    setTimeout(createHeart, i * 100);
+  }
+}
+
+showSlide(0);
+
+</script>
+</body>
+</html>
